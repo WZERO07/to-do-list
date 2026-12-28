@@ -27,3 +27,19 @@ def test_list_users(client):
 
     assert response.status_code == 200
     assert isinstance(data["users"], list)
+
+
+def test_delete_user(client):
+    # First, create a user to delete
+    user_data = {
+        "username": "deleteuser",
+        "email": "deleteuser@example.com",
+        "password": "deletepassword"
+    }
+
+    response = client.post("/register", json=user_data)
+    user_id = response.json()["id"]
+
+    # Then, delete the user
+    response = client.delete(f"/users/{user_id}")
+    assert response.status_code == 204
